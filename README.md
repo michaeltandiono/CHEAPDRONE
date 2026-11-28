@@ -19,9 +19,17 @@ Note: Replace "Wi-Fi 2" or "Ethernet" with your exact adapter name shown in ipco
 
 Use this if you want a fixed IP address on your Ethernet adapter (make sure the chosen IP does not conflict with other devices on your LAN):
 
-netsh interface ip set address name="Ethernet" static 192.168.1.196 255.255.255.0 192.168.1.1
-netsh interface ip set dns name="Ethernet" static 8.8.8.8 primary
-netsh interface ip add dns name="Ethernet" 1.1.1.1 index=2
+netsh interface ip set address name="Wi-Fi 2" source=dhcp
+netsh interface ip set dns name="Wi-Fi 2" source=dhcp
+ipconfig /release "Wi-Fi 2"
+ipconfig /renew "Wi-Fi 2"
+
+netsh interface set interface name="Wi-Fi 2" admin=disable
+netsh interface set interface name="Wi-Fi 2" admin=enable
+netsh interface ip set address name="Wi-Fi 2" source=dhcp
+ipconfig /renew "Wi-Fi 2"
+
+netsh interface ipv4 set interface "Wi-Fi 2" metric=10
 
 To revert Ethernet back to automatic IP (DHCP):
 
